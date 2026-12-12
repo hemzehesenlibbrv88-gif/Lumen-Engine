@@ -1,0 +1,16 @@
+name: Özellik önerisi
+description: Lumen Engine için bir geliştirme önerin
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Bu özellik hangi sorunu çözmeli?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Nasıl çalışmasını istersiniz?
+    validations:
+      required: true

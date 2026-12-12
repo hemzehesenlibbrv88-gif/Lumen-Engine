@@ -1,0 +1,28 @@
+name: Hata bildirimi
+description: Lumen Engine veya Lumen Hub ile ilgili bir sorun bildirin
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Parola, kişisel bilgi veya banka/kredi kartı bilgisi paylaşmayın."
+  - type: input
+    id: version
+    attributes:
+      label: Sürüm
+      description: Hangi Lumen Engine sürümünü kullanıyorsunuz?
+      placeholder: "0.3 Alfa"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Ne oldu?
+      description: Sorunu yeniden oluşturma adımlarını yazın.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ne olmasını bekliyordunuz?
+    validations:
+      required: true
