@@ -1,0 +1,16 @@
+[
+  {
+    "version": "0.3",
+    "date": "2026-12-06",
+    "available": true,
+    "size_mb": 3,
+    "notes": "Yönetici güncelleme yayın merkezi, planlı yayın, arka planda indirme ve güvenli otomatik güncelleme, alt bildirimler ve daha okunabilir paneller."
+  },
+  {
+    "version": "0.2",
+    "date": "2026-12-06",
+    "available": false,
+    "size_mb": 0,
+    "notes": "Hesap sistemi, merkezi JSON veritabanı, yönetici analiz paneli, proje bulut yedeği ve boş sahne."
+  }
+]

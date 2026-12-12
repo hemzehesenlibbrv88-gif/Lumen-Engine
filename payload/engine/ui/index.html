@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Lumen Engine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="splash">
+  <img class="logo" src="logo.png" alt="">
+  <div class="word">LUMEN ENGINE</div>
+  <div class="bar"><i></i></div>
+</div>
+
+<div id="auth-view" class="auth-view" style="display:none">
+  <div class="auth-card">
+    <div class="auth-brand"><img src="logo.png" alt=""><div><b>LUMEN ENGINE</b><span>Hesap merkezi</span></div></div>
+    <section class="auth-section active" id="auth-login">
+      <h1>Tekrar hoş geldin</h1>
+      <p class="muted">Devam etmek için hesabına giriş yap.</p>
+      <label>Adın veya Gmail adresin</label><input id="login-identifier" type="text" maxlength="254" autocomplete="username" placeholder="Ad Soyad veya ad@gmail.com">
+      <label>Şifre</label><input id="login-password" type="password" maxlength="128" autocomplete="current-password" placeholder="Şifren">
+      <button class="btn pri auth-primary" id="login-submit">Giriş yap</button>
+      <div class="auth-links"><button data-auth="signup">Hesap oluştur</button><button data-auth="recover">Şifremi unuttum</button></div>
+    </section>
+    <section class="auth-section" id="auth-signup">
+      <h1>Yeni hesap oluştur</h1>
+      <p class="muted">Profil bilgilerini ve giriş şifreni belirle.</p>
+      <div class="auth-grid"><div><label>Ad</label><input id="signup-first" maxlength="60" autocomplete="given-name" placeholder="Adın"></div>
+      <div><label>Soyad</label><input id="signup-last" maxlength="60" autocomplete="family-name" placeholder="Soyadın"></div></div>
+      <label>Gmail adresi</label><input id="signup-email" type="email" maxlength="254" autocomplete="email" placeholder="ornek@gmail.com">
+      <label>Doğum tarihi</label><input id="signup-dob" type="date" autocomplete="bday">
+      <label>Şifre (en az 8 karakter)</label><input id="signup-password" type="password" maxlength="128" autocomplete="new-password" placeholder="Yeni şifre">
+      <label>Şifreyi tekrar yaz</label><input id="signup-confirm" type="password" maxlength="128" autocomplete="new-password" placeholder="Şifreyi doğrula">
+      <button class="btn pri auth-primary" id="signup-submit">Hesap oluştur</button>
+      <div class="auth-links"><button data-auth="login">Giriş ekranına dön</button></div>
+    </section>
+    <section class="auth-section" id="auth-recover">
+      <h1>Şifre kurtarma</h1>
+      <p class="muted">Doğum tarihi ve soyadını birlikte doğrula. Yönetici hesabı bu yöntemle sıfırlanamaz.</p>
+      <label>Adın veya Gmail adresin</label><input id="recover-identifier" maxlength="254" placeholder="Ad Soyad veya ad@gmail.com">
+      <label>Doğum tarihi</label><input id="recover-dob" type="date">
+      <label>Soyad</label><input id="recover-last" maxlength="60" placeholder="Soyadın">
+      <label>Yeni şifre (en az 8 karakter)</label><input id="recover-password" type="password" maxlength="128" placeholder="Yeni şifre">
+      <label>Yeni şifreyi tekrar yaz</label><input id="recover-confirm" type="password" maxlength="128" placeholder="Şifreyi doğrula">
+      <button class="btn pri auth-primary" id="recover-submit">Şifreyi yenile</button>
+      <div class="auth-links"><button data-auth="login">Giriş ekranına dön</button></div>
+    </section>
+    <section class="auth-section" id="auth-force-password">
+      <h1>Yönetici şifresini değiştir</h1>
+      <p class="muted">İlk açılışta bu kurulum için ayrı bir yönetici hesabı oluşturuldu. Devam etmek için yeni bir şifre belirle.</p>
+      <label>Mevcut şifre</label><input id="force-current" type="password" maxlength="128" autocomplete="current-password">
+      <label>Yeni şifre (en az 8 karakter)</label><input id="force-password" type="password" maxlength="128" autocomplete="new-password">
+      <label>Yeni şifreyi tekrar yaz</label><input id="force-confirm" type="password" maxlength="128" autocomplete="new-password">
+      <button class="btn pri auth-primary" id="force-submit">Şifreyi değiştir</button>
+    </section>
+    <div class="auth-message" id="auth-message" role="status"></div>
+    <div class="auth-foot">Hesap bilgileri sunucu üzerindeki JSON veritabanında saklanır. Şifreler düz metin olarak kaydedilmez.</div>
+  </div>
+</div>
+
+<div id="view-home" class="view">
+  <div class="orbs"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+  <aside id="sidebar">
+    <div class="brand"><img src="logo.png" alt="">LUMEN</div>
+    <button class="nav-item active" data-pane="projects"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Projeler</button>
+    <button class="nav-item" data-pane="installs"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>Kurulumlar</button>
+    <button class="nav-item" data-pane="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Ayarlar</button>
+    <button class="nav-item admin-nav" data-pane="admin" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>Yönetim paneli</button>
+    <div class="sidebar-account"><div class="account-avatar" id="profile-avatar">L</div><div class="account-meta"><b id="profile-name">Kullanıcı</b><span id="profile-email"></span></div><button class="btn sm" id="btn-logout" title="Oturumu kapat">Çıkış</button></div>
+    <div class="ver" id="ver-label">Lumen Engine 0.3</div>
+  </aside>
+  <main id="main">
+    <div class="topbar">
+      <h1 id="home-title">Projeler</h1>
+      <button class="btn pri magnetic" id="btn-new">+ Proje yarat</button>
+      <button class="btn icon-btn magnetic" id="btn-share" title="Paylaş"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+    </div>
+    <div class="panes">
+      <section class="pane active" id="pane-projects"><div id="proj-grid"></div></section>
+      <section class="pane" id="pane-installs"><div id="ver-list"></div></section>
+      <section class="pane" id="pane-settings">
+        <div class="set"><div class="card" style="cursor:default">
+          <h3>Profil</h3>
+          <label>Hesap adı</label><input type="text" id="set-name" maxlength="100" readonly>
+          <label>Gmail</label><input type="text" id="set-email" maxlength="254" readonly>
+          <h3 style="margin-top:26px">Paylaşım sunucusu</h3>
+          <p class="muted small" style="margin-top:4px">Paylaşım kodları bu sunucu üzerinden çalışır. Aynı ağdaki arkadaşların bu adresi yazmalı.</p>
+          <label>Sunucu adresi</label><input type="text" id="set-relay">
+          <p class="muted small" id="set-ips" style="margin-top:10px"></p>
+          <div class="row" style="margin-top:20px"><button class="btn pri" id="set-save">Kaydet</button><button class="btn" id="set-ping">Bağlantıyı dene</button></div>
+        </div></div>
+      </section>
+      <section class="pane" id="pane-admin">
+        <div id="admin-root"><div class="empty"><h3>Yönetim paneli</h3><p class="muted">Veriler yükleniyor…</p></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="view-editor" class="view">
+  <div class="ed-top">
+    <button class="btn sm" id="ed-back">← Projeler</button>
+    <span class="pn" id="ed-name"></span>
+    <span class="status" id="ed-status"></span>
+    <span class="sp"></span>
+    <button class="btn sm" id="ed-play">▶ Oynat</button>
+    <button class="btn sm" id="ed-build">⚙ Build</button>
+    <span class="sp"></span>
+    <div class="avs" id="ed-avs"></div>
+    <button class="btn sm" id="ed-members">Üyeler</button>
+  </div>
+  <div class="ed-body">
+    <div class="panel p-explorer">
+      <div class="ph"><span>Gezgin</span><button class="btn sm" id="add-obj">+ Nesne</button></div>
+      <div class="pb" id="explorer"></div>
+    </div>
+    <div class="panel p-vp">
+      <div class="vp-wrap" id="vp-wrap"><canvas id="vp"></canvas><div id="vp-empty">Bu alan henüz oluşturulmadı</div>
+        <div class="vp-play">Oyun çalışıyor — ok tuşları / WASD / Boşluk · Çıkış: Esc</div>
+        <div class="vp-hud" id="vp-hud"></div></div>
+    </div>
+    <div class="panel p-dock">
+      <div class="ph"><div class="tabs"><button class="tab active" data-tab="out">Çıktı</button><button class="tab" data-tab="script">Script</button></div><span id="dock-info"></span></div>
+      <div id="dock-out" style="display:flex;flex:1;min-height:0"><div id="out"></div></div>
+      <div id="dock-script" class="code" style="display:none"><div class="gut" id="gut">1</div><textarea id="code" spellcheck="false" placeholder="Soldan bir script seç…"></textarea></div>
+    </div>
+    <div class="panel p-props">
+      <div class="ph"><span>Özellikler</span></div>
+      <div class="pb" id="props-body"></div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="runtime.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

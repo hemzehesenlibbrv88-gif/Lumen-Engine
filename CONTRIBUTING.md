@@ -12,9 +12,9 @@ Lumen Engine'i geliştirmeye yardımcı olduğunuz için teşekkürler.
 
 ## Issue ve Pull Request'ler
 
-Hata bildirimleri ve özellik önerileri için Issue şablonlarını kullanın. Kaynak
-paketi yayımlandığında kod değişikliklerinizi `main` dalına Pull Request olarak
-gönderin; değişikliği ve ilgili testleri kısaca açıklayın.
+Hata bildirimleri ve özellik önerileri için Issue şablonlarını kullanın. Kod
+değişikliklerinizi `main` dalına Pull Request olarak gönderin; değişikliği ve
+ilgili testleri kısaca açıklayın.
 
 Katkı göndererek, katkınızın bu depodaki MIT Lisansı kapsamında
 yayımlanabileceğini kabul etmiş olursunuz.
