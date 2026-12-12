@@ -1,4 +1,7 @@
+import os
+import shutil
 import sys
+import subprocess
 import tempfile
 import threading
 import unittest
@@ -130,6 +133,22 @@ class AdminBootstrapTests(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows interpreter branding test")
+    def test_renamed_pythonw_runs_with_lumen_process_name(self):
+        venv = Path(self.temp_dir.name) / "runtime"
+        subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+        scripts = venv / "Scripts"
+        renamed_pythonw = scripts / "Lumen Engine.exe"
+        shutil.copy2(scripts / "pythonw.exe", renamed_pythonw)
+
+        result = subprocess.run(
+            [str(renamed_pythonw), "-c", "import sys; sys.exit(0)"],
+            cwd=self.temp_dir.name,
+            timeout=30,
+        )
+
+        self.assertEqual(result.returncode, 0)
 
 
 if __name__ == "__main__":

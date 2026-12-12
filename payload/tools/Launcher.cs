@@ -9,7 +9,9 @@ static class Launcher
     static void Main()
     {
         string d = AppDomain.CurrentDomain.BaseDirectory;
-        string py = Path.Combine(d, "runtime", "venv", "Scripts", "pythonw.exe");
+        string py = Path.Combine(d, "runtime", "venv", "Scripts", "Lumen Engine.exe");
+        if (!File.Exists(py))
+            py = Path.Combine(d, "runtime", "venv", "Scripts", "pythonw.exe");
         string main = Path.Combine(d, "engine", "main.py");
         if (!File.Exists(py) || !File.Exists(main))
         {

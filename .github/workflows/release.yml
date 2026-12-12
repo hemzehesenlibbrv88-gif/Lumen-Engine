@@ -3,13 +3,13 @@ name: Build and publish Windows installer
 on:
   push:
     tags:
-      - "v0.3"
+      - "v0.*"
   workflow_dispatch:
     inputs:
       release_tag:
         description: "Release tag to publish"
         required: true
-        default: "v0.3"
+        default: "v0.3.1"
         type: string
 
 permissions:
@@ -48,6 +48,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" "dist/Lumen Engine Setup.exe" \
-            --title "Lumen Engine 0.3 Alpha" \
-            --notes "Windows 64-bit alpha installer. Each installation creates a unique initial administrator password and requires it to be changed on first launch."
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "dist/Lumen Engine Setup.exe" --clobber
+          else
+            gh release create "$RELEASE_TAG" "dist/Lumen Engine Setup.exe" \
+              --title "Lumen Engine 0.3 Alpha" \
+              --notes "Windows 64-bit alpha installer. Each installation has a branded app icon and creates a unique initial administrator password that must be changed on first launch."
+          fi

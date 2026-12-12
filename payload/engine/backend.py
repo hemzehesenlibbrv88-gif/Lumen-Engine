@@ -713,7 +713,9 @@ class Api:
             shutil.copytree(self._engine, os.path.join(dst, "engine"), ignore=ign, dirs_exist_ok=True)
             if os.path.isdir(self._tools):
                 shutil.copytree(self._tools, os.path.join(dst, "tools"), dirs_exist_ok=True)
-            py = os.path.join(self._root, "runtime", "venv", "Scripts", "pythonw.exe")
+            py = os.path.join(self._root, "runtime", "venv", "Scripts", "Lumen Engine.exe")
+            if not os.path.exists(py):
+                py = os.path.join(self._root, "runtime", "venv", "Scripts", "pythonw.exe")
             if not os.path.exists(py):
                 py = sys.executable
             with open(os.path.join(dst, "Lumen Engine.bat"), "w", encoding="utf-8") as f:

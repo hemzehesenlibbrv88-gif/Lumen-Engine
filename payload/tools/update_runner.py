@@ -130,7 +130,9 @@ def run(root, archive, pid, version="0.3"):
         except OSError:
             pass
     exe = os.path.join(root, "Lumen.exe")
-    pythonw = os.path.join(root, "runtime", "venv", "Scripts", "pythonw.exe")
+    pythonw = os.path.join(root, "runtime", "venv", "Scripts", "Lumen Engine.exe")
+    if not os.path.isfile(pythonw):
+        pythonw = os.path.join(root, "runtime", "venv", "Scripts", "pythonw.exe")
     main = os.path.join(root, "engine", "main.py")
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     if os.path.isfile(exe):
@@ -157,7 +159,9 @@ if __name__ == "__main__":
         try:
             root = os.path.abspath(args.root)
             exe = os.path.join(root, "Lumen.exe")
-            pythonw = os.path.join(root, "runtime", "venv", "Scripts", "pythonw.exe")
+            pythonw = os.path.join(root, "runtime", "venv", "Scripts", "Lumen Engine.exe")
+            if not os.path.isfile(pythonw):
+                pythonw = os.path.join(root, "runtime", "venv", "Scripts", "pythonw.exe")
             main = os.path.join(root, "engine", "main.py")
             flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
             if os.path.isfile(exe): subprocess.Popen([exe], cwd=root, creationflags=flags)

@@ -311,6 +311,11 @@ class Installer:
             self._emit(43, "Gerekli arayüz bileşenleri indiriliyor…")
             self._run_cmd([vpy, "-m", "pip", "install", "--disable-pip-version-check", "pywebview"], "pywebview kurulumu",
                           lambda line: self._emit(43, "Arayüz bileşenleri indiriliyor ve kuruluyor…"))
+            pythonw = os.path.join(venv, "Scripts", "pythonw.exe")
+            branded_python = os.path.join(venv, "Scripts", "Lumen Engine.exe")
+            if not os.path.isfile(pythonw):
+                raise RuntimeError("Python pencere başlatıcısı bulunamadı.")
+            shutil.copy2(pythonw, branded_python)
             self._emit(76, "Windows WebView bileşeni kontrol ediliyor…")
             try:
                 subprocess.run(["winget", "install", "--id", "Microsoft.EdgeWebView2Runtime", "-e", "--silent",
@@ -325,7 +330,7 @@ class Installer:
                 self._run_cmd([csc, "/nologo", "/target:winexe", "/out:" + os.path.join(target, "Lumen.exe"),
                                "/win32icon:" + ico, "/r:System.Windows.Forms.dll", launcher], "Lumen.exe derleme")
             else:
-                self._log("Bilgi: Windows C# derleyicisi bulunamadı; masaüstü kısayolu doğrudan pythonw.exe'yi açacak.")
+                self._log("Bilgi: Windows C# derleyicisi bulunamadı; Lumen Engine başlatıcısı doğrudan kullanılacak.")
             self._emit(91, "Kısayollar ve kurulum kaydı hazırlanıyor…")
             info = {"version": "0.3", "path": target, "installed_at": time.time()}
             with open(os.path.join(target, "install.json"), "w", encoding="utf-8") as f: json.dump(info, f, indent=2)
@@ -337,7 +342,9 @@ class Installer:
 
     def _create_shortcuts(self, target, venv, desktop):
         exe = os.path.join(target, "Lumen.exe")
-        pyw = os.path.join(venv, "Scripts", "pythonw.exe")
+        pyw = os.path.join(venv, "Scripts", "Lumen Engine.exe")
+        if not os.path.isfile(pyw):
+            pyw = os.path.join(venv, "Scripts", "pythonw.exe")
         main = os.path.join(target, "engine", "main.py")
         ico = os.path.join(target, "assets", "logo.ico")
         if os.path.isfile(exe):
@@ -386,7 +393,9 @@ class Installer:
 
     def _launch(self):
         exe = os.path.join(self.target, "Lumen.exe")
-        pyw = os.path.join(self.target, "runtime", "venv", "Scripts", "pythonw.exe")
+        pyw = os.path.join(self.target, "runtime", "venv", "Scripts", "Lumen Engine.exe")
+        if not os.path.isfile(pyw):
+            pyw = os.path.join(self.target, "runtime", "venv", "Scripts", "pythonw.exe")
         main = os.path.join(self.target, "engine", "main.py")
         try:
             if os.path.isfile(exe): subprocess.Popen([exe], cwd=self.target, creationflags=NOWIN)

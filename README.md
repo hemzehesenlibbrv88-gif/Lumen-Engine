@@ -41,7 +41,8 @@ denemeden önce önemli dosya ve projelerinizi yedekleyin.
 
 İlk açılışta her kurulum için ayrı, rastgele bir yönetici parolası oluşturulur.
 Uygulama bu parolayla ilk oturumu otomatik açar ve kullanmadan önce kendi
-parolanızı belirlemenizi ister.
+parolanızı belirlemenizi ister. Windows pencere ve görev çubuğu logosu Lumen
+logosudur; uygulama süreci Görev Yöneticisi'nde "Lumen Engine" adıyla görünür.
 
 ## İndir
 
