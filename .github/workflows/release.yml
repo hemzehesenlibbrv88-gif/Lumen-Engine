@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - "v0.3"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish"
+        required: true
+        default: "v0.3"
+        type: string
 
 permissions:
   contents: write
@@ -39,7 +46,8 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "dist/Lumen Engine Setup.exe" \
+          gh release create "$RELEASE_TAG" "dist/Lumen Engine Setup.exe" \
             --title "Lumen Engine 0.3 Alpha" \
             --notes "Windows 64-bit alpha installer. Each installation creates a unique initial administrator password and requires it to be changed on first launch."
