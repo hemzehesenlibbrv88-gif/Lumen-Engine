@@ -47,6 +47,6 @@ parolanızı belirlemenizi ister.
 
 Windows kurulum dosyasını indirmek için aşağıdaki mavi düğmeye tıklayın:
 
-[![EXE İndir](https://img.shields.io/badge/EXE%20%C4%B0ndir-Windows%20x64-0969da?style=for-the-badge)](https://github.com/hemzehesenlibbrv88-gif/Lumen-Engine/releases/latest/download/Lumen%20Engine%20Setup.exe)
+[![EXE İndir](https://img.shields.io/badge/EXE%20%C4%B0ndir-Windows%20x64-0969da?style=for-the-badge)](https://github.com/hemzehesenlibbrv88-gif/Lumen-Engine/releases/latest/download/Lumen.Engine.Setup.exe)
 
 Kurulum dosyası Windows 64-bit içindir. Resmî olmayan kaynaklardan indirmeyin.
